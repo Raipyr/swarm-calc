@@ -8,15 +8,16 @@ A fast, browser-based combat tracker and damage calculator for **D&D 2024 (5.5e)
 
 ## ✨ Key Features
 
-* **Dual Role Modes:**
-  * **Necromancer Mode:** Tracks spell slots (1st–9th level), **Undead Thralls** bonuses (+INT Necrotic damage, extra HP, free 3rd-level *Animate Dead*), **Undead Vitality** healing, **Arcane Recovery**, and **24-hour Reassertion** capacity.
+* **Dual Role Modes & Context-Aware Rulings:**
+  * **Necromancer Mode:** Tracks spell slots (3rd–9th level in the calculator UI, syncing 1st–9th from D&D Beyond), **Undead Thralls** bonuses (+INT Necrotic damage, extra HP, free 3rd-level *Animate Dead*), **Undead Vitality** healing, **Arcane Recovery**, **24-hour Reassertion** capacity, and a live **Raised / Active / From Slots** undead counter bar.
   * **DM Groups Mode:** Custom monster stats (HP, AC, +Attack, +Mod, DEX, damage type), Advantage/Disadvantage toggles, **Bloodied** status indicators, and multi-stack resistance multipliers (`×1` to `×3`).
+  * **Mode-Filtered Rulings:** Automatically hides irrelevant Necromancer or Mob rules at the bottom of the page when switching between **Necromancer / DM Groups** or **Custom Swarm / 2024 DMG Mob Rules**.
 * **Two Combat Resolution Engines:**
   * **Custom Swarm Volley:** Groups units into pairs (`1d6 + 2× mod` per pair, plus flat half-pair damage for odd stragglers) with per-target DEX saves (`Fail`, `Pass ½`, `Nat 1 2×`, `Nat 20 0`) and independent physical/necrotic resistances.
   * **2024 DMG Mob Rules:** Automatically calculates hit thresholds (`d20 + Atk vs. AC`) and splits average or rolled hit damage across targets.
-* **Grid Footprint & Incoming AoE Saves:**
-  * Automatically calculates 5-ft. square occupancy (**up to 3 Medium creatures per square**, `⌈Units ÷ 3⌉`).
-  * Resolves incoming AoE blasts by exposed squares, **Half / Three-Quarters Cover**, and **Row-by-Row** or **1-Roll** DEX saves—plus automatic **Undead Fortitude** CON saves for Zombies.
+* **Squad Management & Grid Footprint:**
+  * **Live Grid & Squad Controls:** Automatically calculates 5-ft. square occupancy (**up to 3 Medium creatures per square**, `⌈Units ÷ 3⌉`) with a dynamic bounding-box visual grid, inline **Split** bar, compatible-type **Merge**, auto-cleanup at `0` units, and **Clear All Squads**.
+  * **Incoming AoE Saves:** Resolves incoming AoE blasts by exposed squares, **Half / Three-Quarters Cover**, and **Row-by-Row** or **1-Roll** DEX saves—plus automatic **Undead Fortitude** CON saves for Zombies (with Crit/Radiant bypass).
 * **Roll20 & VTT Combat Logs:** One-click copy formats squad attacks, AoE saves, and round damage totals directly into Roll20 `&{template:default}` cards, with a 10-entry log history.
 
 ---
@@ -29,13 +30,14 @@ The calculator includes a built-in sync listener (`D&D Beyond: Waiting`) that li
 1. Install the **Tampermonkey** extension for your browser ([Chrome / Edge](https://www.tampermonkey.net/) or [Firefox](https://addons.mozilla.org/en-US/firefox/addon/tampermonkey/)).
 2. Click the direct install link below—Tampermonkey will automatically open an installation prompt:
    * 📥 **[Install D&D Beyond Swarm Sync (`ddb-swarm-sync.user.js`)](https://raw.githubusercontent.com/Raipyr/swarm-calc/main/ddb-swarm-sync.user.js)**
-   * *(Manual fallback: Open [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js) in this repo, copy the code, and paste it into Tampermonkey $\rightarrow$ **Create a new script**.)*
+   * *(Manual fallback: Open [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js) in this repo, copy the code, and paste it into Tampermonkey → **Create a new script**.)*
 3. Click **Install** in the Tampermonkey tab.
 
-### 2. Connect Your Tabs
+### 2. Connect Your Tabs & Sync Undead Thralls
 1. Open your **D&D Beyond character sheet** in one tab and the **[Swarm Combat Calculator](https://raipyr.github.io/swarm-calc/)** in another tab of the **same browser**.
 2. Once connected, the top header badge changes from `⚪ D&D Beyond: Waiting` to `🟢 D&D Beyond Synced`.
-3. Click the status badge in the calculator header anytime to **pause or resume** syncing.
+3. **Syncing the Undead Thralls Free Cast:** On your D&D Beyond sheet, ensure the **Spells** tab (3rd-level *Animate Dead*) or **Features & Traits** tab (Undead Thralls checkbox) is loaded so Tampermonkey can read and toggle the free cast checkbox two-way.
+4. Click the status badge in the calculator header anytime to **pause or resume** syncing.
 
 ### 📱 Android / Fire Tablet & Local File Tips
 * **Android / Fire Tablet:** Use **Firefox for Android** (with the Tampermonkey add-on) or **Microsoft Edge**. Keep both tabs open in the same browser window; if your tablet puts background tabs to sleep, switch briefly to the D&D Beyond tab and back to wake the sync bridge.
