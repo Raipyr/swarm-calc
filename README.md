@@ -14,9 +14,9 @@ A fast, single-file D&D 2024 (5.5e) web app for running large Necromancer undead
 
 ### 2. Combat Resolution Engines
 * **Custom Swarm — 1 Roll / Squad (Default):**
-  * **Single Squad Attack Roll:** Rolls **1d20 + 4** (Skeletons) or **1d20 + 3** (Zombies) with **Normal**, **Advantage**, or **Disadvantage**.
+  * **Single Squad Attack Roll:** Rolls **1d20 + 5** (2024 Skeletons) or **1d20 + 3** (2024 Zombies) with **Normal**, **Advantage**, or **Disadvantage**.
   * **One-Shot Roll Hotkeys:** Hold **Shift + Click** on any roll button for a one-shot **Advantage** roll (buttons glow green), or **Ctrl + Click** for a one-shot **Disadvantage** roll (buttons glow red)—the next normal click automatically returns to **Normal**.
-  * **Paired Unit Damage:** Every **2** undead roll **1d6 + 2 Piercing** (Skeletons) or **1d6 + 1 Bludgeoning** (Zombies) + **INT Necrotic** (when Undead Thralls is active). Odd stragglers add flat half-pair damage (no extra `d6`).
+  * **Paired Unit Damage:** Every **2** undead roll **1d6 + 3 Piercing** (Skeletons) or **1d6 + 1 Bludgeoning** (Zombies) + **INT Necrotic** (when Undead Thralls is active). Odd stragglers add flat half-pair damage (no extra `d6`).
   * **Optional Target AC & Grazing Misses:** Leave a target's **AC** blank to view **Hit** (`100%`) and **Miss** (`50%` half damage) side-by-side, or enter an AC to auto-resolve hits and misses—misses **within 5 of AC** deal `50%` half damage, while misses by **more than 5** (or a **Natural 1**) deal **`0` damage** (highlighted in red).
   * **Criticals & Zombie Slow:** Natural `20` (with **Crits: On**) doubles all `d6` weapon dice (`★ CRIT` in green). Zombie Slam hits also apply **-10 ft. speed**.
   * **Per-Target Modifiers:** Cycle **No Cov / ½ Cov (-2) / ¾ Cov (-5)**, toggle **Shd (-5)** for the *Shield* spell, or manually override **Hit / Miss**, **Critical**, or **Nat 1**.
@@ -36,17 +36,17 @@ A fast, single-file D&D 2024 (5.5e) web app for running large Necromancer undead
 
 ---
 
-## 📊 Balance Benchmark (12 Level 6 Undead Thrall Skeletons • `+4` Atk • `57` Hit)
+## 📊 Balance Benchmark (12 Level 6 Undead Thrall Skeletons • `+5` Atk • `63` Hit)
 
-| Target AC | Needed `d20` | 2024 DMG Mob Avg | Custom Swarm Avg (`50%` within `5` of AC) |
+| Target AC | Needed `d20` | 2024 DMG Mob Avg (`10.5`/hit) | Custom Swarm Avg (`50%` within `5` of AC) |
 | :--- | :--- | :--- | :--- |
-| **AC 10** | 6+ (75%) | **57.0 dmg** (6 hits) | **51.3 dmg** |
-| **AC 12** | 8+ (65%) | **57.0 dmg** (6 hits) | **46.6 dmg** |
-| **AC 15** | 11+ (50%) | **57.0 dmg** (6 hits) | **38.7 dmg** |
-| **AC 16** | 12+ (45%) | **38.0 dmg** (4 hits) | **35.9 dmg** |
-| **AC 18** | 14+ (35%) | **38.0 dmg** (4 hits) | **30.2 dmg** |
-| **AC 20** | 16+ (25%) | **28.5 dmg** (3 hits) | **24.5 dmg** |
-| **AC 22** | 18+ (15%) | **9.5 dmg** (1 hit) | **18.8 dmg** |
+| **AC 10** | 5+ (80%) | **63.0 dmg** (6 hits) | **57.8 dmg** |
+| **AC 12** | 7+ (70%) | **63.0 dmg** (6 hits) | **53.0 dmg** |
+| **AC 15** | 10+ (55%) | **63.0 dmg** (6 hits) | **44.3 dmg** |
+| **AC 16** | 11+ (50%) | **63.0 dmg** (6 hits) | **41.2 dmg** |
+| **AC 18** | 13+ (40%) | **42.0 dmg** (4 hits) | **34.9 dmg** |
+| **AC 20** | 15+ (30%) | **31.5 dmg** (3 hits) | **28.6 dmg** |
+| **AC 22** | 17+ (20%) | **21.0 dmg** (2 hits) | **22.3 dmg** |
 
 ---
 
