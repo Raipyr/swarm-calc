@@ -2,7 +2,7 @@
 
 A fast, single-file D&D 2024 (5.5e) web app for running large Necromancer undead squads and DM monster groups without slowing down combat.
 
-**Live Calculator:** https://raipyr.github.io/swarm-calc/
+**Live Calculator:** https://github.io
 
 ---
 
@@ -21,7 +21,7 @@ A fast, single-file D&D 2024 (5.5e) web app for running large Necromancer undead
   * **Criticals & Zombie Slow:** Natural `20` (with **Crits: On**) doubles all `d6` weapon dice (`★ CRIT` in green). Zombie Slam hits also apply **-10 ft. speed**.
   * **Per-Target Modifiers:** Cycle **No Cov / ½ Cov (-2) / ¾ Cov (-5)**, toggle **Shd (-5)** for the *Shield* spell, or manually override **Hit / Miss**, **Critical**, or **Nat 1**.
 * **Custom Swarm — Individual Attacks:**
-  * Every unit rolls its own **d20 + Atk** and **1d6 + mod** (+ **INT Necrotic** if Thralls) per hit, displaying only successful rolls (hiding misses and Natural 1s) with a quick `- / +` **Hits** stepper.
+  * Divides the squad's units evenly across selected targets (capped by unit count and occupied squares), rolling each unit's **d20 + Atk** and **1d6 + mod** (+ **INT Necrotic** if Thralls) per hit, displaying only successful rolls (hiding misses and Natural 1s) with a quick `- / +` **Hits** stepper.
 * **2024 DMG Mob Rules:**
   * Uses the official `d20 + Atk vs. AC` lookup table (`Need = AC − Atk`) to calculate automatic hits and apply average or rolled damage per hit.
 
@@ -29,10 +29,24 @@ A fast, single-file D&D 2024 (5.5e) web app for running large Necromancer undead
 * **Dynamic Square Footprints:** Up to **3** Medium creatures per 5-ft. square (`Occupied Squares = ⌈Units ÷ 3⌉`), evenly distributed across a live square bounding-box visualizer.
 * **Incoming AoE Exposure:** Enter exposed squares (`0` to `⌈Units ÷ 3⌉`), AoE damage, and Save DC—with **+2 Half Cover** and **+5 3/4 Cover** toggles—to roll **1 collective DEX save** (half damage on pass), deduct casualties, and set Zombie Undead Fortitude DCs using the per-Zombie AoE damage taken.
 * **Split & Merge:** Split units into a new squad or transfer them directly into another compatible squad, or merge compatible squads together with automatic `Squad 1–4+` renumbering.
-* **Controls & Themes:** 10-step **Undo**, **Reset All Mods** (clears AC, Cover, Shield, Advantage/Disadvantage, and overrides), **Reset All Resistances**, **1–4 Column** layout lock (with single-row dashboard strip in 1-column view), and **Dark / Light** themes.
+* **Controls & Themes:** 10-step **Undo**, **Reset All Mods** (clears AC, Hits, Cover, Shield, Advantage/Disadvantage, and overrides), **Reset All Resistances**, **1–4 Column** layout lock (with single-row dashboard strip in 1-column view), and **Dark / Light** themes.
 
 ### 4. Roll20 VTT Chat Export
 * Click **📋 Log** on any individual squad, AoE save, or **📋 Copy Log** for the entire round to copy clean `&{template:default}` Roll20 cards (including `Critical` headers, `Hit | Miss` splits, Individual hit breakdowns, and a multi-squad **Total Round Damage** summary), plus a **📜 Logs** drawer storing your last 10 copied logs.
+
+---
+
+## 📊 Balance Benchmark (12 Level 6 Undead Thrall Skeletons • `+4` Atk • `57` Hit)
+
+| Target AC | Needed `d20` | 2024 DMG Mob Avg | Custom Swarm Avg (`50%` within `5` of AC) |
+| :--- | :--- | :--- | :--- |
+| **AC 10** | 6+ (75%) | **57.0 dmg** (6 hits) | **51.3 dmg** |
+| **AC 12** | 8+ (65%) | **57.0 dmg** (6 hits) | **46.6 dmg** |
+| **AC 15** | 11+ (50%) | **57.0 dmg** (6 hits) | **38.7 dmg** |
+| **AC 16** | 12+ (45%) | **38.0 dmg** (4 hits) | **35.9 dmg** |
+| **AC 18** | 14+ (35%) | **38.0 dmg** (4 hits) | **30.2 dmg** |
+| **AC 20** | 16+ (25%) | **28.5 dmg** (3 hits) | **24.5 dmg** |
+| **AC 22** | 18+ (15%) | **9.5 dmg** (1 hit) | **18.8 dmg** |
 
 ---
 
