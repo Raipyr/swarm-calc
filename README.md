@@ -27,7 +27,7 @@ A fast, single-file D&D 2024 (5.5e) web app for running large Necromancer undead
 
 ### 3. Grid Footprints, AoE Saves & Squad Management
 * **Dynamic Square Footprints:** Up to **3** Medium creatures per 5-ft. square (`Occupied Squares = ⌈Units ÷ 3⌉`), evenly distributed across a live square bounding-box visualizer.
-* **Incoming AoE Exposure:** Enter exposed squares (`0` to `⌈Units ÷ 3⌉`), AoE damage, and Save DC—with **+2 Half Cover** and **+5 3/4 Cover** toggles—to roll **1 collective DEX save** (half damage on pass), deduct casualties, and set Zombie Undead Fortitude DCs using the per-Zombie AoE damage taken.
+* **Incoming AoE Exposure:** Enter exposed units (`0` to total squad units), AoE damage, and Save DC—with **+2 Half Cover** and **+5 3/4 Cover** toggles—to roll **1 collective DEX save** (half damage on pass), deduct casualties, and set Zombie Undead Fortitude DCs using the per-Zombie AoE damage taken.
 * **Split & Merge:** Split units into a new squad or transfer them directly into another compatible squad, or merge compatible squads together with automatic `Squad 1–4+` renumbering.
 * **Controls & Themes:** 10-step **Undo**, **Reset All Mods** (clears AC, Hits, Cover, Shield, Advantage/Disadvantage, and overrides), **Reset All Resistances**, **1–4 Column** layout lock (with single-row dashboard strip in 1-column view), and **Dark / Light** themes.
 
