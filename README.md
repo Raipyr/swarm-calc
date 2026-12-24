@@ -2,12 +2,6 @@
 
 A fast, single-file combat manager and damage calculator built for **D&D 2024 (5.5e)** Necromancer Wizards and Dungeon Masters running large undead squads or monster groups.
 
-🔗 **Live Calculator:** [https://github.io](https://github.io)
-
----
-
-## ✨ Key Features
-
 ### ⚔️ Dual Combat Modes & RAW-Aligned Math
 * **Custom Swarm — 1 Roll / Squad:** Rolls a single collective `1d20 + Atk` for the entire squad using the combined statblock damage pool (plus **Undead Thralls INT** bonus when active), calibrated for **1:1 expected damage parity** with individual d20 attacks across standard and high AC brackets:
   * **Crit (Natural 20):** **100% damage** with **2× weapon dice** before flat modifiers.
