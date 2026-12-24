@@ -1,39 +1,50 @@
-# Swarm Combat Calculator · v1.0
+# 💀 Swarm Combat Calculator · v1.0
 
-A fast, single-file D&D 5.5e (2024) web calculator for running Necromancer undead hordes and DM monster groups without bogging down combat.
+A fast, single-file combat manager and damage calculator built for **D&D 2024 (5.5e)** Necromancer Wizards and Dungeon Masters running large undead squads or monster groups.
 
----
-
-## Core Features
-
-### 1. Dual Operating Modes
-* **Necromancer Mode:** Tracks Wizard level (5–20), Intelligence modifier, spell slots (3rd–9th level), the **Undead Thralls** free 3rd-level cast, **Undead Vitality** healing, 24-hour reassertion caps, and *Arcane Recovery* on Short Rests.
-* **DM Groups Mode:** Create custom monster groups with editable per-unit HP, AC, attack bonus, damage modifier, DEX save, and 13 selectable damage types (with hover/tap tooltips).
-
-### 2. Three Combat Resolution Engines
-* **Custom Swarm (1 Roll / Squad):**
-  * Rolls a single `1d20 + Atk` for the entire squad using the full squad damage pool from each undead's 2024 statblock (**Skeletons:** `+5` to hit, `1d6 + 3` Piercing; **Zombies:** `+3` to hit, `1d8 + 1` Bludgeoning) plus `INT` Necrotic damage per unit when **Undead Thralls** is active.
-  * **Hit / Graze / Miss Resolution:** Deals **100% damage** when beating target AC by `5+` (with **Nat 20: 2x dice damage**), **50% Graze damage** when within `±5` of target AC, and **0 damage** on a Natural 1 or a miss by more than `5`.
-  * **Quick Modifiers:** Enter a squad-wide or per-target AC and toggle **Half Cover (-2)**, **3/4 Cover (-5)**, and the ***Shield* spell (-5)**, plus **Even** or **Custom** per-target unit splits.
-* **Custom Swarm (Individual Attacks):** Rolls separate `d20 + Atk` and damage dice for every individual unit in the squad, automatically sorting and displaying hits.
-* **2024 DMG Mob Rules:** Uses `d20 + Atk vs. AC` lookup tables to auto-calculate hits and apply average or rolled damage per hit.
-
-### 3. Grid Footprint, Defense & Squad Management
-* **5-ft. Square Footprints (`3 / sq` or `1 / sq`):** Switch between swarm packing (**up to 3 Medium creatures per 5-ft. square**) and standard spacing (**1 creature per 5-ft. square**), updating occupied squares, target caps, and AoE exposure on a live visual grid.
-* **Incoming AoE & Shared HP:** Rolls a collective DEX save (with **+2 Half Cover** and **+5 3/4 Cover** toggles) across exposed squares, removes casualties automatically as shared HP crosses unit thresholds, and tracks **Zombie Undead Fortitude** (`CON +3 vs. DC 5 + damage`, with Crit/Radiant bypass).
-* **Drag-and-Drop & Splitting:** Drag a card onto a compatible squad to merge, drag into empty space to split, or use the **Split / Merge** buttons.
-
-### 4. VTT Export, Auto-Logging & Shortcuts
-* **Roll20 Macro Export & Auto-Log History:** Every roll automatically appends a formatted `&{template:default}` Roll20 macro to the **50-entry log history** (`Logs (X/50)`) without overwriting your clipboard until you click **Copy Log** or **Re-Copy**.
-* **Roll Shortcuts:** Hold **Shift** while clicking Roll for **Advantage**, or hold **Ctrl** for **Disadvantage**.
-* **Quality of Life:** Includes a 10-step **Undo** stack, **1–4 Column** layout lock (including single-row horizontal strip mode), and **Dark / Light** themes.
+🔗 **Live Calculator:** [https://raipyr.github.io/swarm-calc/](https://raipyr.github.io/swarm-calc/)
 
 ---
 
-## Optional: D&D Beyond Two-Way Sync
+## ✨ Key Features
 
-The calculator listens for `swarm-sync-in` and dispatches `swarm-sync-out` browser events so a companion Tampermonkey userscript can sync spell slots, Wizard level, INT modifier, and the *Undead Thralls* free 3rd-level cast with D&D Beyond.
+### ⚔️ Dual Combat Modes & Stricter Mob-Aligned Math
+* **Custom Swarm — 1 Roll / Squad:** Rolls a single collective `1d20 + Atk` for the entire squad using the full statblock damage pool (plus **Undead Thralls INT** bonus when active):
+  * **Full Hit (100% Pool):** Meets or beats Target AC (`AC + 0`), or rolls a **Natural 20** (doubles weapon damage dice before flat modifiers).
+  * **Graze (50% Pool):** Misses Target AC by **1 to 3 points (`AC − 3` through `AC − 1`)**, excluding Natural 1s.
+  * **High-AC Graze Cap (0%):** If `Target AC − Effective Attack Bonus > 18`, Grazes deal **0 damage** so small squads do not bypass high-AC thresholds.
+  * **Miss (0 Damage):** Natural 1, or missing Target AC by more than 3 (`< AC − 3`).
+* **Custom Swarm — Individual Attacks:** Rolls `1d20 + Atk` per unit using **static average statblock damage** (`6.5` Piercing for Skeletons, `5.5` Bludgeoning for Zombies, plus `+INT` Necrotic when Thralls is active, with no critical dice) and whole-unit floor rounding toward official Mob Rules.
+* **2024 DMG Mob Rules:** Automatically calculates hit ratios (`Need X+`, `1 per Y units`) and total damage across any AC bracket, with an option to roll individual hit dice or use static averages.
+* **Necromancer & DM Groups Views:** Switch seamlessly between **Necromancer** mode (spell slot management, Undead Thralls, Undead Vitality, and Undead Fortitude) and **DM Groups** mode (customizable monster statblocks, damage types, and `×1/×2/×3` resistance halving).
 
-1. Keep both your **D&D Beyond character sheet** and the **Swarm Combat Calculator** open in the same browser.
-2. Ensure your **Spells** tab (or right-hand Spell Slots sidebar) is visible on D&D Beyond so the script can read and toggle 3rd–9th level slots and your 1/LR *Undead Thralls* free cast.
-3. Click the **D&D Beyond** status pill in the calculator header at any time to pause or resume syncing.
+### 📊 2024 (5.5e) Undead Statblocks
+* **Skeleton (`Skel Bow` / `Skel Sword`):** `+5` to hit • `1d6 + 3` Piercing (`6.5` avg) • `AC 14` • `13 HP` (`+ INT + ½ Wizard Lvl` with Undead Thralls) • `30 ft.` speed.
+* **Zombie (`Zombie Slam`):** `+3` to hit • `1d8 + 1` Bludgeoning (`5.5` avg) • `AC 8` • `15 HP` (`+ INT + ½ Wizard Lvl` with Undead Thralls) • `20 ft.` speed • Automated **Undead Fortitude** (`CON +3 vs. DC 5 + damage`, bypassed on Crit/Radiant or DC > 23).
+
+### 🎯 Multi-Target Splitting, Modifiers & Grid Footprint
+* **Multi-Target Splitting:** Split squad volleys across up to **⌈Units ÷ 3⌉** targets (max **8**), using either automatic even splits or custom per-target unit counts, with **🎯 Sync Targets** to copy names and ACs across squads.
+* **Cover, Shield & Resistances:** Per-target toggles for **Half Cover (`-2`)**, **Three-Quarters Cover (`-5`)**, **Shield (`-5`)**, **Piercing/Bludgeoning Resistance**, and **Necrotic Resistance**.
+* **Dynamic Grid Footprint:** Toggle between **3 / sq** (packed Medium creatures) and **1 / sq** (standard grid) with an auto-scaling square bounding box visual and collective **Incoming AoE DEX Save** tracker (including Half and 3/4 Cover bonuses).
+* **Drag-and-Drop Squad Management:** Drag cards onto compatible squads to merge, drag into empty space to split, or use the **Split** and **Merge** buttons.
+
+### 🔮 Spell Slots, Arcane Recovery & 24h Control
+* **2fr / 1fr Slot Buttons:** Every 3rd–9th level slot chip (and the **Free 3rd** Undead Thralls cast) features dedicated **`+Create`** (`1 + 2/slot + 2 Thralls`) and **`+Reassert`** (`4 + 2/slot + 2 Thralls`) buttons.
+* **Rest & Control Tracking:** Built-in **Short Rest (Arcane Recovery)** slot restoration, **Long Rest** reset, **Reassert 24h** auto-calculator, and **Unasserted Control** warning banner.
+* **Roll Shortcuts & Roll20 Logs:** Hold **Shift** while clicking Roll for **Advantage** or **Ctrl** for **Disadvantage** (rolls stay locked when adjusting units or toggles until explicitly rerolled). Automatically formats `&{template:default}` Roll20 chat macros and saves your last **50** logs in **📜 Logs**.
+
+---
+
+## 🔄 Two-Way D&D Beyond Sync (Tampermonkey)
+
+The calculator includes built-in `CustomEvent` listeners (`swarm-sync-in` / `swarm-sync-out`) for two-way spell slot, character level, Intelligence modifier, and Free Cast syncing with a **D&D Beyond** character sheet via [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js) (v2.4):
+
+1. Install the **Tampermonkey** browser extension.
+2. Open [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js) in this repository and install it into Tampermonkey.
+3. Keep both your **D&D Beyond character sheet** and **[Swarm Combat Calculator](https://raipyr.github.io/swarm-calc/)** open in the same browser—spending or recovering slots on either page syncs automatically (click the **D&D Beyond** status badge in the calculator header anytime to pause or resume sync).
+
+---
+
+## 🚀 Local Usage
+
+No build tools, dependencies, or server setup required—download `index.html` and open it directly in any desktop or mobile browser. All squad states, theme preferences (`Dark` / `Light`), column locks, and roll logs persist automatically in `localStorage` with 10-step **↩ Undo** support.
