@@ -19,7 +19,7 @@ A fast, single-file D&D 5.5e (2024) web calculator for running Necromancer undea
 * **2024 DMG Mob Rules:** Uses `d20 + Atk vs. AC` lookup tables to auto-calculate hits and apply average or rolled damage per hit.
 
 ### 3. Grid Footprint, Defense & Squad Management
-* **5-ft. Square Footprints:** Packs up to **3 Medium creatures per 5-ft. square** (`⌈Units ÷ 3⌉` occupied squares), displayed on a live visual grid.
+* **5-ft. Square Footprints (`3 / sq` or `1 / sq`):** Switch between swarm packing (**up to 3 Medium creatures per 5-ft. square**) and standard spacing (**1 creature per 5-ft. square**), updating occupied squares, target caps, and AoE exposure on a live visual grid.
 * **Incoming AoE & Shared HP:** Rolls a collective DEX save (with **+2 Half Cover** and **+5 3/4 Cover** toggles) across exposed squares, removes casualties automatically as shared HP crosses unit thresholds, and tracks **Zombie Undead Fortitude** (`CON +3 vs. DC 5 + damage`, with Crit/Radiant bypass).
 * **Drag-and-Drop & Splitting:** Drag a card onto a compatible squad to merge, drag into empty space to split, or use the **Split / Merge** buttons.
 
