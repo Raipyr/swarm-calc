@@ -2,8 +2,6 @@
 
 A fast, single-file combat manager and damage calculator built for **D&D 2024 (5.5e)** Necromancer Wizards and Dungeon Masters running large undead squads or monster groups.
 
-🔗 **Live Calculator:** [https://github.io](https://github.io)
-
 ---
 
 ## ✨ Key Features
