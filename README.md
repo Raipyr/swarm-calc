@@ -2,19 +2,19 @@
 
 A fast, single-file combat manager and damage calculator built for **D&D 2024 (5.5e)** Necromancer Wizards and Dungeon Masters running large undead squads or monster groups.
 
-🔗 **Live Calculator:** [https://raipyr.github.io/swarm-calc/](https://raipyr.github.io/swarm-calc/)
+🔗 **Live Calculator:** [https://github.io](https://github.io)
 
 ---
 
 ## ✨ Key Features
 
-### ⚔️ Dual Combat Modes & Stricter Mob-Aligned Math
-* **Custom Swarm — 1 Roll / Squad:** Rolls a single collective `1d20 + Atk` for the entire squad using the full statblock damage pool (plus **Undead Thralls INT** bonus when active):
-  * **Full Hit (100% Pool):** Meets or beats Target AC (`AC + 0`), or rolls a **Natural 20** (doubles weapon damage dice before flat modifiers).
-  * **Graze (50% Pool):** Misses Target AC by **1 to 3 points (`AC − 3` through `AC − 1`)**, excluding Natural 1s.
-  * **High-AC Graze Cap (0%):** If `Target AC − Effective Attack Bonus > 18`, Grazes deal **0 damage** so small squads do not bypass high-AC thresholds.
-  * **Miss (0 Damage):** Natural 1, or missing Target AC by more than 3 (`< AC − 3`).
-* **Custom Swarm — Individual Attacks:** Rolls `1d20 + Atk` per unit using **static average statblock damage** (`6.5` Piercing for Skeletons, `5.5` Bludgeoning for Zombies, plus `+INT` Necrotic when Thralls is active, with no critical dice) and whole-unit floor rounding toward official Mob Rules.
+### ⚔️ Dual Combat Modes & RAW-Aligned Math
+* **Custom Swarm — 1 Roll / Squad:** Rolls a single collective `1d20 + Atk` for the entire squad using the combined statblock damage pool (plus **Undead Thralls INT** bonus when active), calibrated for **1:1 expected damage parity** with individual d20 attacks across standard AC brackets:
+  * **Crit (Natural 20):** **100% damage** with **2× weapon dice** before flat modifiers.
+  * **Hit (`AC + 5+`):** **100% damage** when beating Target AC by 5 or more.
+  * **Graze (`±5 AC`):** **50% damage** when rolling within 5 of Target AC (`AC - 5` through `AC + 4`).
+  * **Miss (Natural 1 / `-6+`):** **0 damage** on a Natural 1 or missing Target AC by 6 or more.
+* **Custom Swarm — Individual Attacks:** Each unit rolls its own `d20 + Atk` and statblock weapon dice (`1d6+3` / `1d8+1` + **INT Necrotic** when Thralls is active, **2× weapon dice** on Natural 20), displaying all hits landed.
 * **2024 DMG Mob Rules:** Automatically calculates hit ratios (`Need X+`, `1 per Y units`) and total damage across any AC bracket, with an option to roll individual hit dice or use static averages.
 * **Necromancer & DM Groups Views:** Switch seamlessly between **Necromancer** mode (spell slot management, Undead Thralls, Undead Vitality, and Undead Fortitude) and **DM Groups** mode (customizable monster statblocks, damage types, and `×1/×2/×3` resistance halving).
 
@@ -41,7 +41,7 @@ The calculator includes built-in `CustomEvent` listeners (`swarm-sync-in` / `swa
 
 1. Install the **Tampermonkey** browser extension.
 2. Open [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js) in this repository and install it into Tampermonkey.
-3. Keep both your **D&D Beyond character sheet** and **[Swarm Combat Calculator](https://raipyr.github.io/swarm-calc/)** open in the same browser—spending or recovering slots on either page syncs automatically (click the **D&D Beyond** status badge in the calculator header anytime to pause or resume sync).
+3. Keep both your **D&D Beyond character sheet** and **[Swarm Combat Calculator](https://github.io)** open in the same browser—spending or recovering slots on either page syncs automatically (click the **D&D Beyond** status badge in the calculator header anytime to pause or resume sync).
 
 ---
 
