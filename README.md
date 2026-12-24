@@ -27,7 +27,7 @@ A fast, single-file combat manager and damage calculator built for **D&D 2024 (5
 * **Drag-and-Drop Squad Management:** Drag cards onto compatible squads to merge, drag into empty space to split, or use the **Split** and **Merge** buttons.
 
 ### 🔮 Spell Slots, Arcane Recovery & 24h Control
-* **2fr / 1fr Slot Buttons:** Every 3rd–9th level slot chip (and the **Free 3rd** Undead Thralls cast) features dedicated **`+Create`** (`1 + 2/slot + 2 Thralls`) and **`+Reassert`** (`4 + 2/slot + 2 Thralls`) buttons.
+* **Split Create / Reassert Slot Buttons:** Every 3rd–9th level slot chip (and the **Free 3rd** Undead Thralls cast) features dedicated **`+Create`** (`1 + 2/slot + 2 Thralls`) and **`+Reassert`** (`4 + 2/slot + 2 Thralls`) buttons.
 * **Rest & Control Tracking:** Built-in **Short Rest (Arcane Recovery)** slot restoration, **Long Rest** reset, **Reassert 24h** auto-calculator, and **Unasserted Control** warning banner.
 * **Roll Shortcuts & Roll20 Logs:** Hold **Shift** while clicking Roll for **Advantage** or **Ctrl** for **Disadvantage** (rolls stay locked when adjusting units or toggles until explicitly rerolled). Automatically formats `&{template:default}` Roll20 chat macros and saves your last **50** logs in **📜 Logs**.
 
