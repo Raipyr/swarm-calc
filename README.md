@@ -2,7 +2,7 @@
 
 A single-file D&D 2024 (5.5e) web calculator built for managing large undead armies (Necromancer Wizard *Animate Dead* / *Undead Thralls*) and DM monster groups, with optional two-way D&D Beyond spell slot syncing and one-click Roll20 macro export.
 
-🔗 **Live Calculator:** [https://github.io](https://github.io)
+🔗 **Live Calculator:** [https://raipyr.github.io/swarm-calc/](https://raipyr.github.io/swarm-calc/)
 
 ---
 
@@ -41,5 +41,5 @@ A single-file D&D 2024 (5.5e) web calculator built for managing large undead arm
 Install [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js) via **Tampermonkey** to sync character level, INT modifier, **Undead Thralls**, 3rd–9th level spell slots, and your free 3rd-level *Animate Dead* cast between D&D Beyond and the calculator.
 
 1. Install **Tampermonkey** in your browser, open [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js), and click **Raw** to install.
-2. Keep your D&D Beyond character sheet and the **[Swarm Combat Calculator](https://github.io)** open in the same browser until the badge turns **`🟢 D&D Beyond Synced`**.
+2. Keep your D&D Beyond character sheet and the **[Swarm Combat Calculator](https://raipyr.github.io/swarm-calc/)** open in the same browser until the badge turns **`🟢 D&D Beyond Synced`**.
 3. On mobile/tablet browsers, keep D&D Beyond on the **Spells** tab (or **Features & Traits** when using the free 3rd-level cast) so background elements stay active.
