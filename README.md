@@ -14,8 +14,8 @@ A single-file D&D 2024 (5.5e) web calculator built for managing large undead arm
 * **DM Groups Mode:** Custom monster group builder with editable per-unit HP, AC, Attack Bonus, Damage Modifier, DEX Save, Damage Type icons, Advantage/Disadvantage toggles, Bloodied indicators, and cycleable resistance halving (`×1 / ×2 / ×3`).
 
 ### 2. Three Attack Resolution Modes (`Custom Swarm`) + `2024 DMG Mob`
-* **`1/Squad`:** Rolls `1d20 + Atk` using the combined squad damage pool (`+ Undead Thralls INT` necrotic damage). Evaluates **Critical (Nat 20)** (`2×` weapon dice), **Hit (`AC +4+`)** (`100%`), **Graze (`-3` to `+3`)** (`50%`), and **Miss (`Nat 1` / `-4+`)** (`0`), or shows a side-by-side **Hit / Graze** preview when AC is blank.
-* **`1/Target`:** Rolls a separate `d20 + Atk` for each target using that target's assigned unit damage share under the same **Hit (`AC +4+`) / Graze (`-3` to `+3`)** thresholds.
+* **`1/Squad`:** Rolls `1d20 + Atk` using the combined squad damage pool (`+ Undead Thralls INT` necrotic damage). Evaluates **Critical (Nat 20)** (`2×` weapon dice), **Hit (`AC +4+`)** (`100%`), **Graze (`-3` to `+3`, `d20 ≤ 17`)** (`50%`), and **Miss (`Nat 1` / `-4+` / `d20 18–19` below Full Hit)** (`0`), or shows a side-by-side **Hit / Graze** preview when AC is blank.
+* **`1/Target`:** Rolls a separate `d20 + Atk` for each target using that target's assigned unit damage share under the same **Hit (`AC +4+`) / Graze (`-3` to `+3`, `d20 ≤ 17`)** thresholds.
 * **`All` (Individual Attacks):** Every unit rolls its own `d20 + Atk` and weapon damage (`2×` weapon dice on Nat 20). Displays all rolls sorted highest-to-lowest with a strikethrough on misses/Nat 1s, plus a large 50/50 split **`−` / `+` Hits** stepper for quick manual adjustments.
 * **`2024 DMG Mob`:** Uses the 2024 *Dungeon Master's Guide* mob lookup table to calculate automatic hits against Target AC with an option to toggle static averages vs. rolled damage dice.
 
