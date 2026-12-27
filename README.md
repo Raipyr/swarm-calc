@@ -1,4 +1,4 @@
-# Swarm Combat Calculator · 
+# Swarm Combat Calculator 
 
 A fast, single-file D&D 2024 (5.5e) web app for running large undead armies as a Necromancer Wizard or managing big monster hordes as a DM—complete with live D&D Beyond spell slot syncing and one-click Roll20 combat logs.
 
