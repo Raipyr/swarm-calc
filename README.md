@@ -16,8 +16,8 @@ A fast, single-file D&D 2024 (5.5e) web app for running large undead armies as a
 
 ### 2. Flexible Attack Rolling
 
-* **1/Squad (Fastest):** One Bonus Action controls all units across your active squads. Roll one attack for the whole squad against a target's AC to resolve **Critical Hits**, **Hits**, **Grazes** (half damage on close misses), or **Misses**—or leave AC blank to see Hit and Graze damage side by side.
-* **1/Target:** Rolls a separate attack for each target a squad is shooting or swinging at, using only the damage from the units assigned to that target.
+* **1/Squad (Fastest):** One Bonus Action controls all units across your active squads. Roll one attack for the whole squad against a target's AC to resolve **Critical Hits**, **Hits** (`AC +3+`), **Grazes** (`-3` to `+2` for half damage), or **Misses**—or leave AC blank to see Hit and Graze damage side by side. Against very high ACs where no non-crit roll can reach `AC +3`, Graze turns off and any roll meeting AC scores a full regular Hit so damage matches `All` mode identically.
+* **1/Target:** Rolls a separate attack for each target a squad is shooting or swinging at, using only the damage from the units assigned to that target under the same Hit, Graze, and high-AC regular Hit rules.
 * **All (Individual Rolls):** Every unit rolls its own `d20` attack and weapon damage, sorting hits highest-to-lowest so you can see every roll at a glance or adjust total hits with quick `−` / `+` buttons.
 * **2024 DMG Mob Rules:** Automatically calculates how many creatures hit based on Target AC using the 2024 *Dungeon Master's Guide* mob rules, with a toggle to use static average damage or roll hit dice.
 
