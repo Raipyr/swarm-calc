@@ -1,52 +1,51 @@
 Swarm Combat Calculator · v1.0
 
-A single-file D&D 2024 (5.5e) web calculator built for managing large undead armies (Necromancer Wizard Animate Dead / Undead Thralls) and DM monster groups—complete with two-way D&D Beyond spell slot syncing and one-click Roll20 macro formatting.
+A fast, single-file D&D 2024 (5.5e) web app for running large undead armies as a Necromancer Wizard or managing big monster hordes as a DM—complete with live D&D Beyond spell slot syncing and one-click Roll20 combat logs.
 🔗 Live Calculator: https://raipyr.github.io/swarm-calc/
 
-Core Features
+What It Does
 
 
-1. Dual Role Modes & Concentration Tracker
+1. Necromancer & DM Modes
 
-• Necromancer Mode: Tracks Wizard Level (5–20), INT modifier, Undead Thralls (+INT damage, +INT + ½ Wizard Level max HP per unit, +2 created/reasserted undead, and the Free 3rd-level cast), 3rd–9th level spell slots (+Create to spawn new squads or +Re. to reassert existing unasserted undead), Arcane Recovery, Undead Vitality healing, and 24-hour reassertion capacity.
-• Inline Concentration Pill (Conc: Off / Conc: On): Expands right inside the Necromancer stat bar with your CON Save modifier, War Caster Advantage toggle, incoming Damage box (auto-calculating DC max(10, ⌊Dmg ÷ 2⌋)), automatic break-on-fail status, and Roll20 log export.
-• DM Groups Mode: Custom monster group builder with editable per-unit HP, AC, Attack Bonus, Damage Modifier, DEX Save, full Damage Type names (Piercing, Slashing, Bludgeoning, etc.), Advantage/Disadvantage toggles, Bloodied indicators, up to 3 selectable damage resistances (or Immune) per target, and 12 one-click 2024 Swarming Mob Quick-Fill presets (Goblin Minion, Goblin Warrior, Kobold Warrior, Skeleton, Zombie, Bandit, Guard, Wolf, Stirge, Gnoll Warrior, Twig Blight, and Needle Blight) complete with stat block trait notes.
+• Necromancer Mode: Tracks your Wizard Level, INT modifier, spell slots, Arcane Recovery, and Undead Thralls bonuses automatically. Spend slots to spawn new Skeleton or Zombie squads (+Create) or refresh your 24-hour control over existing ones (+Re.), and heal your undead with Undead Vitality whenever you cast a Necromancy spell.
+• Concentration Tracker (Conc: Off / Conc: On): Built right into the top bar so you can enter incoming damage, automatically roll your CON save (with optional War Caster advantage), and see immediately if your spell stays up.
+• DM Groups Mode: Build and run custom monster groups with editable stats, full damage type names (Piercing, Slashing, Bludgeoning, etc.), Bloodied alerts, and up to 3 damage resistances (or Immunity) per target. Need a horde fast? One-click 2024 Quick-Fill buttons drop in ready-to-run swarming mobs (Goblin Minion, Goblin Warrior, Kobold Warrior, Skeleton, Zombie, Bandit, Guard, Wolf, Stirge, Gnoll Warrior, Twig Blight, and Needle Blight) along with their key stat block traits.
 
-2. Three Attack Resolution Modes (Custom Swarm) + 2024 DMG Mob
+2. Flexible Attack Rolling
 
-• 1/Squad: 1 Bonus Action controls all units across all active squads, rolling 1d20 + Atk using the combined squad damage pool (+ Undead Thralls INT necrotic damage). Evaluates Critical (Nat 20) (2× weapon dice), Hit (AC +3+) (100%), Graze (-3 to +2, tightening to AC–+2 when 19 + Atk cannot reach AC +3 and disabled if only Nat 20 can hit) (50%), and Miss (Nat 1 / below Graze floor / only Nat 20 can hit) (0), or shows a side-by-side Hit / Graze preview when AC is blank.
-• 1/Target: Rolls a separate d20 + Atk for each target using that target's assigned unit damage share under the same Hit (AC +3+) / Graze (-3 to +2, tapering to AC–+2 near max AC and disabled if only Nat 20 can hit) thresholds.
-• All (Individual Attacks): Every unit rolls its own d20 + Atk and weapon damage (2× weapon dice on Nat 20). Displays all rolls sorted highest-to-lowest with a strikethrough on misses/Nat 1s, plus a large 50/50 split − / + Hits stepper for quick manual adjustments.
-• 2024 DMG Mob: Uses the 2024 Dungeon Master's Guide mob lookup table to calculate automatic hits against Target AC with an option to toggle static averages vs. rolled damage dice.
+• 1/Squad (Fastest): One Bonus Action controls all units across your active squads. Roll one attack for the whole squad against a target's AC to resolve Critical Hits, Hits, Grazes (half damage on close misses), or Misses—or leave AC blank to see Hit and Graze damage side by side.
+• 1/Target: Rolls a separate attack for each target a squad is shooting or swinging at, using only the damage from the units assigned to that target.
+• All (Individual Rolls): Every unit rolls its own d20 attack and weapon damage, sorting hits highest-to-lowest so you can see every roll at a glance or adjust total hits with quick − / + buttons.
+• 2024 DMG Mob Rules: Automatically calculates how many creatures hit based on Target AC using the 2024 Dungeon Master's Guide mob rules, with a toggle to use static average damage or roll hit dice.
 
-3. Proportional Target Splitting & AC Modifiers
+3. Splitting Targets & Defense Modifiers
 
-• Dividing Attacks Across Targets: Split a squad's attacks across multiple targets (at least 1 unit per target); damage splits proportionally by assigned units before AC, graze, or resistances apply.
-• Always-Active Unit Distribution: Adjust exact unit counts and percentage shares per target (- 3u (50%) +) anytime 2+ targets are active, or tap Reset Even to rebalance.
-• Per-Target Defenses & Overrides: Set individual Target ACs (or a squad-wide Target AC), cycle per-target Advantage / Disadvantage (Norm → Adv → Dis), toggle Half Cover (+2 AC), 3/4 Cover (+5 AC), and Shield (+5 AC) (added directly to effective Target AC), and configure independent Physical/Bludgeoning or Necrotic resistances (or up to 3 resistances / Immunity in DM mode).
+• Dividing Attacks: Split a squad's attacks across multiple targets (at least 1 unit per target) and adjust how many units focus on each target. Damage splits proportionally before AC, graze, or resistances are applied.
+• Cover, Shield & Resistances: Toggle Half Cover (+2 AC), 3/4 Cover (+5 AC), and Shield (+5 AC) to raise a target's effective AC, and switch on damage resistances or immunities per target to automatically halve or zero out incoming damage.
 
-4. Grid Footprints, Single-Target Lowest-HP Healing & Mode-Aware AoE Saves
+4. Grid Footprints, Single-Target Healing & AoE Saves
 
-• Customizable Grid Packing (3 / sq | 2 / sq | 1 / sq): Dynamically renders the 5-ft. square bounding box (f.sq) and adjusts AoE exposure capacity.
-• Single-Target Auto-Lowest-HP Healing (No Overflow): Healing automatically targets the living, wounded unit with the lowest current HP (unless you tap a specific unit chip in the Units ▾ drawer first) and caps at that single unit's max HP so leftover healing never spills onto other mobs.
-• Mode-Aware AoE Exposure Saves: Entering Exposed Squares (Exp. Sq) or tapping All rolls 1 collective DEX save in 1/Squad and 1/Target modes, or 1 individual DEX save per exposed unit in All mode (with optional +2 Half Cover or +5 3/4 Cover), applying full or half damage per affected unit without overkill cleave.
-• Zombie Undead Fortitude: Automatically prompts for CON saves (DC 5 + damage, max DC 23, skipped on Crit/Radiant) whenever Zombies drop to 0 HP.
+• Visual Grid Footprints (3 / sq | 2 / sq | 1 / sq): Shows how many 5-ft. squares your squad occupies on the battlemap and lets you pack 1 to 3 creatures per square.
+• Smart Single-Target Healing: Healing automatically goes to the wounded unit with the lowest current HP—or whichever specific unit you tap inside the Units ▾ drawer—and stops at that unit's max HP so extra healing never spills over onto other creatures.
+• Incoming AoE Saves: Enter how many squares are caught in a spell or breath weapon (or tap All). In 1/Squad or 1/Target mode, it rolls one collective DEX save for the group; in All mode, every exposed unit rolls its own individual save.
+• Zombie Undead Fortitude: Whenever Zombies drop to 0 HP, the card prompts you to roll their CON saves (DC 5 + damage, skipped on Crits or Radiant damage) and automatically puts survivors back on their feet at 1 HP.
 
-5. Squad Management, Custom Presets, Mobile UX & Roll20 Export
+5. Squad Management, Presets & Roll20 Export
 
-• Split, Merge & Touch-Safe Drag: Split squads into new groups or merge compatible squads via buttons or by dragging the ⋮⋮ header grip (touch-safe so page scrolling never triggers accidental merges).
-• Custom Formation Presets (💾 Presets): Save and reload up to 50 custom Necromancer squad formations or DM monster group encounters locally per mode (preserving custom weapon dice, stat block notes, and target resistances).
-• Condensed Mobile Action Bar: Features a full-width 🎲 Roll All primary button on mobile paired with 10-step Undo, unified 📋 Log (one-tap copy + 50-entry Roll20 &{template:default} history drawer), 💾 Presets, 🎯 Sync, auto-hiding Reset All, and Clear All.
-• Quick-Entry Inputs, Shortcuts & Themes: Clicking any number input auto-highlights its value for instant typing; hold Shift for Advantage or Ctrl for Disadvantage when rolling; switch between Dark and Light themes and 1–4 column responsive layouts.
+• Split, Merge & Drag: Split one squad into two, merge compatible squads together, or drag a card's ⋮⋮ handle onto another squad to combine them.
+• Saved Presets (💾 Presets): Save up to 50 favorite undead formations or DM monster encounters in your browser so you can load them in one tap next session.
+• One-Tap Roll20 Logs & Undo: Copy clean, formatted Roll20 templates for any single squad or your entire army at once, browse your last 50 rolls in the log history, and undo up to 10 steps if you misclick.
+• Keyboard Shortcuts & Themes: Hold Shift for Advantage or Ctrl for Disadvantage when rolling, switch between Dark and Light mode, and lock your layout to 1–4 columns.
 
 D&D Beyond Two-Way Sync (ddb-swarm-sync.user.js)
 
-This repository includes an optional Tampermonkey userscript (ddb-swarm-sync.user.js) that syncs spell slots (1st–9th), Undead Thralls status, INT modifier, Wizard Level, and the Free 3rd-level Animate Dead cast directly between your D&D Beyond character sheet and the calculator.
+If you play on D&D Beyond, the optional Tampermonkey script (ddb-swarm-sync.user.js) keeps your spell slots, Undead Thralls toggle, INT modifier, Wizard Level, and Free 3rd-level cast synced automatically between your character sheet and the calculator.
 
-Setup
+Quick Setup
 
-1. Install the Tampermonkey browser extension on desktop (Chrome, Edge, Firefox) or mobile (Firefox / Edge / Kiwi on Android).
-2. Open ddb-swarm-sync.user.js in this repository and click Raw to install it in Tampermonkey.
+1. Install the Tampermonkey extension in your browser (Chrome, Edge, Firefox, or Kiwi on Android).
+2. Open ddb-swarm-sync.user.js in this repository and click Raw to install it.
 3. Keep both your D&D Beyond character sheet and Swarm Combat Calculator open in the same browser.
-4. Once connected, the header badge turns 🟢 D&D Beyond Synced (click the badge anytime to pause or resume syncing).
-Tip for Mobile / Tablet Browsers: Keep your D&D Beyond tab on the Spells tab (or Features & Traits when using the Free 3rd-level cast) so mobile browsers don't suspend background DOM elements during sync.
+4. Once linked, the badge at the top turns 🟢 D&D Beyond Synced (tap it anytime to pause or resume syncing).
+Mobile / Tablet Tip: Keep D&D Beyond open to your Spells tab (or Features & Traits when using your Free 3rd-level cast) so your browser keeps the page active while syncing.
