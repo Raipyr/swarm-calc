@@ -31,7 +31,7 @@
           b.getAttribute('aria-disabled') === 'true' ||
           b.classList.contains('ct-button--disabled') ||
           /\bused\b/i.test(b.textContent || '') ||
-          /\(Used\)/i.test(b.closest('tr, [class*="spell" i]')?.innerText || '');
+          /\(Used\)/i.test(b.closest('tr, [class*="spell" i], [class*="feature" i]')?.innerText || '');
       }
       return b.getAttribute('aria-checked') === 'true' ||
         b.classList.contains('ct-slot-manager__slot--used');
@@ -117,9 +117,9 @@
         let row = lbl.parentElement;
         for (let i = 0; i < 7 && row; i++) {
           const rowTxt = row.innerText || '';
-          if (/Arcane Recovery/i.test(rowTxt) && /1\s*\/\s*LR|Long Rest|USE/i.test(rowTxt)) {
-            const box = row.querySelector('[role="checkbox"], .ct-slot-manager__slot--interactive');
-            if (box) return box;
+          if (/Arcane Recovery/i.test(rowTxt) && /1\s*\/\s*LR|Long Rest|Special|USE/i.test(rowTxt)) {
+            const boxes = Array.from(row.querySelectorAll('[role="checkbox"], .ct-slot-manager__slot--interactive'));
+            if (boxes.length === 1) return boxes[0];
             const useBtn = Array.from(row.querySelectorAll('button, [role="button"]')).find(b =>
               /^(USE|USED)$/i.test((b.textContent || '').trim())
             );
