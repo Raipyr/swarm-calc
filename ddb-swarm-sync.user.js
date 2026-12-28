@@ -1,7 +1,5 @@
 // ==UserScript==
 // @name         D&D Beyond Swarm Sync
-// @version      2.4
-// @description  Two-way spell slot, level, INT, and Undead Thralls sync between D&D Beyond and the Swarm Combat Calculator.
 // @include      /^https:\/\/(www\.)?dndbeyond\.com\/.*/
 // @match        *://*.github.io/*
 // @grant        GM_setValue
@@ -11,11 +9,9 @@
 
 (function () {
   'use strict';
-
   const isDDB = location.hostname.includes('dndbeyond.com');
   const isCalc = !isDDB && document.title.includes('Swarm Combat Calculator');
   if (!isDDB && !isCalc) return;
-
   let suppressRead = false;
 
   // --- 1. D&D BEYOND SIDE ---
@@ -23,27 +19,29 @@
     let pendingSlots = null;
     let pendingFc = null;
     let pendingFcTries = 0;
+    let pendingAr = null;
+    let pendingArTries = 0;
     let lastSent = '';
     let lastHandledTs = GM_getValue('calc_to_ddb', null)?.ts || 0;
 
     function isPipUsed(b) {
       if (!b) return false;
       if (b.tagName === 'BUTTON') {
-        return (
-          b.disabled ||
+        return b.disabled ||
           b.getAttribute('aria-disabled') === 'true' ||
           b.classList.contains('ct-button--disabled') ||
           /\bused\b/i.test(b.textContent || '') ||
-          /\(Used\)/i.test(b.closest('tr, [class*="spell" i]')?.innerText || '')
-        );
+          /\(Used\)/i.test(b.closest('tr, [class*="spell" i]')?.innerText || '');
       }
-      return b.getAttribute('aria-checked') === 'true' || b.classList.contains('ct-slot-manager__slot--used');
+      return b.getAttribute('aria-checked') === 'true' ||
+        b.classList.contains('ct-slot-manager__slot--used');
     }
 
     function findSlotGroups() {
       const map = new Map();
-      const lvlHeaders = Array.from(document.querySelectorAll('*')).filter(
-        el => el.children.length === 0 && /^([1-9])(?:ST|ND|RD|TH)\s+LEVEL$/i.test((el.textContent || '').trim())
+
+      const lvlHeaders = Array.from(document.querySelectorAll('*')).filter(el =>
+        el.children.length === 0 && /^([1-9])(?:ST|ND|RD|TH)\s+LEVEL$/i.test((el.textContent || '').trim())
       );
 
       lvlHeaders.forEach(hdr => {
@@ -82,15 +80,44 @@
         }
       }
 
-      const candidates = Array.from(document.querySelectorAll('*')).filter(
-        el => el.children.length === 0 && /Undead Thralls|Animate Dead/i.test((el.textContent || '').trim())
+      const candidates = Array.from(document.querySelectorAll('*')).filter(el =>
+        el.children.length === 0 && /Undead Thralls|Animate Dead/i.test((el.textContent || '').trim())
       );
-
       for (const lbl of candidates) {
         let row = lbl.parentElement;
         for (let i = 0; i < 7 && row; i++) {
           const rowTxt = row.innerText || '';
           if (/Undead Thralls/i.test(rowTxt) && /1\s*\/\s*LR|Long Rest|USE/i.test(rowTxt)) {
+            const box = row.querySelector('[role="checkbox"], .ct-slot-manager__slot--interactive');
+            if (box) return box;
+            const useBtn = Array.from(row.querySelectorAll('button, [role="button"]')).find(b =>
+              /^(USE|USED)$/i.test((b.textContent || '').trim())
+            );
+            if (useBtn) return useBtn;
+          }
+          row = row.parentElement;
+        }
+      }
+      return null;
+    }
+
+    function findArcaneRecoveryBox() {
+      for (const block of document.querySelectorAll('.ct-feature-snippet__limited-use, [class*="limited-use" i]')) {
+        const txt = block.innerText || block.parentElement?.innerText || '';
+        if (/Arcane Recovery/i.test(txt)) {
+          const box = block.querySelector('[role="checkbox"], .ct-slot-manager__slot--interactive');
+          if (box) return box;
+        }
+      }
+
+      const candidates = Array.from(document.querySelectorAll('*')).filter(el =>
+        el.children.length === 0 && /Arcane Recovery/i.test((el.textContent || '').trim())
+      );
+      for (const lbl of candidates) {
+        let row = lbl.parentElement;
+        for (let i = 0; i < 7 && row; i++) {
+          const rowTxt = row.innerText || '';
+          if (/Arcane Recovery/i.test(rowTxt) && /1\s*\/\s*LR|Long Rest|USE/i.test(rowTxt)) {
             const box = row.querySelector('[role="checkbox"], .ct-slot-manager__slot--interactive');
             if (box) return box;
             const useBtn = Array.from(row.querySelectorAll('button, [role="button"]')).find(b =>
@@ -120,7 +147,6 @@
           return;
         }
       }
-
       const fiberKey = Object.keys(el).find(k => k.startsWith('__reactFiber') || k.startsWith('__reactInternalInstance'));
       let fiber = fiberKey ? el[fiberKey] : null;
       for (let i = 0; i < 12 && fiber; i++) {
@@ -136,7 +162,6 @@
         }
         fiber = fiber.return;
       }
-
       ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(t =>
         el.dispatchEvent(new MouseEvent(t, { bubbles: true, cancelable: true, view: window }))
       );
@@ -145,15 +170,12 @@
 
     function applyToDDB(msg) {
       if (!msg) return false;
-      if (msg.rest === 'short' || msg.rest === 'long') {
-        const label = msg.rest === 'long' ? /Long Rest/i : /Short Rest/i;
-        const btn = Array.from(document.querySelectorAll('button, [role="button"]')).find(b => label.test(b.textContent));
+      if (msg.rest === 'long') {
+        const btn = Array.from(document.querySelectorAll('button, [role="button"]')).find(b => /Long Rest/i.test(b.textContent));
         if (btn) {
           clickSlot(btn);
           setTimeout(() => {
-            const confirmBtn = Array.from(document.querySelectorAll('button, [role="button"]')).find(b =>
-              /Complete\s*(Long|Short)\s*Rest/i.test(b.textContent)
-            );
+            const confirmBtn = Array.from(document.querySelectorAll('button, [role="button"]')).find(b => /Complete\s*Long\s*Rest/i.test(b.textContent));
             if (confirmBtn) clickSlot(confirmBtn);
           }, 400);
           return true;
@@ -161,6 +183,7 @@
       }
 
       let delay = 0;
+
       if (msg.used) {
         const groups = findSlotGroups();
         if (groups.length) {
@@ -183,8 +206,7 @@
         const fcBox = findFreeUseBox();
         if (fcBox) {
           const currentlyUsed = isPipUsed(fcBox);
-          const isLockedButton =
-            fcBox.tagName === 'BUTTON' && (fcBox.disabled || fcBox.getAttribute('aria-disabled') === 'true');
+          const isLockedButton = fcBox.tagName === 'BUTTON' && (fcBox.disabled || fcBox.getAttribute('aria-disabled') === 'true');
           if (currentlyUsed === msg.fc || isLockedButton) {
             pendingFc = null;
             pendingFcTries = 0;
@@ -192,6 +214,7 @@
             pendingFc = null;
             pendingFcTries = 0;
             setTimeout(() => clickSlot(fcBox), delay);
+            delay += 120;
           }
         } else {
           pendingFc = msg.fc;
@@ -202,22 +225,43 @@
           }
         }
       }
+
+      if (typeof msg.arUsed === 'boolean') {
+        const arBox = findArcaneRecoveryBox();
+        if (arBox) {
+          const currentlyUsed = isPipUsed(arBox);
+          const isLockedButton = arBox.tagName === 'BUTTON' && (arBox.disabled || arBox.getAttribute('aria-disabled') === 'true');
+          if (currentlyUsed === msg.arUsed || isLockedButton) {
+            pendingAr = null;
+            pendingArTries = 0;
+          } else {
+            pendingAr = null;
+            pendingArTries = 0;
+            setTimeout(() => clickSlot(arBox), delay);
+          }
+        } else {
+          pendingAr = msg.arUsed;
+          pendingArTries++;
+          if (pendingArTries > 5) {
+            pendingAr = null;
+            pendingArTries = 0;
+          }
+        }
+      }
+
       return true;
     }
 
     function readIntMod() {
-      const testEl = document.querySelector(
-        '[data-testid*="intelligence" i], [data-testid*="int-ability" i], [class*="ability-summary--int" i]'
-      );
+      const testEl = document.querySelector('[data-testid*="intelligence" i], [data-testid*="int-ability" i], [class*="ability-summary--int" i]');
       if (testEl) {
         const m = (testEl.innerText || '').match(/([+-]\s*\d{1,2})/);
         if (m) return parseInt(m[1].replace(/\s+/g, ''), 10);
       }
 
-      const intLabels = Array.from(document.querySelectorAll('*')).filter(
-        el => el.children.length === 0 && /^INTELLIGENCE$/i.test((el.textContent || '').trim())
+      const intLabels = Array.from(document.querySelectorAll('*')).filter(el =>
+        el.children.length === 0 && /^INTELLIGENCE$/i.test((el.textContent || '').trim())
       );
-
       for (const lbl of intLabels) {
         let box = lbl.parentElement;
         for (let i = 0; i < 6 && box; i++) {
@@ -236,16 +280,14 @@
 
     function readDDB(force = false) {
       if (suppressRead) return;
-      if (pendingSlots !== null || pendingFc !== null) {
+      if (pendingSlots !== null || pendingFc !== null || pendingAr !== null) {
         const hadSlots = pendingSlots !== null;
         const hadFc = pendingFc !== null;
-        applyToDDB({ used: pendingSlots, fc: pendingFc });
-        if ((hadSlots && pendingSlots === null) || (hadFc && pendingFc === null)) {
+        const hadAr = pendingAr !== null;
+        applyToDDB({ used: pendingSlots, fc: pendingFc, arUsed: pendingAr });
+        if ((hadSlots && pendingSlots === null) || (hadFc && pendingFc === null) || (hadAr && pendingAr === null)) {
           suppressRead = true;
-          setTimeout(() => {
-            suppressRead = false;
-            lastSent = '';
-          }, 1000);
+          setTimeout(() => { suppressRead = false; lastSent = ''; }, 1000);
           return;
         }
       }
@@ -256,30 +298,32 @@
       if (lvlTxt) lvl = Math.max(1, Math.min(20, parseInt(lvlTxt[1], 10)));
 
       const intMod = readIntMod();
+
       let used = null;
       const groups = findSlotGroups();
       if (groups.length) {
         used = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0 };
-        groups.forEach(({ lvl: l, boxes }) => {
-          used[l] = boxes.filter(isPipUsed).length;
-        });
+        groups.forEach(({ lvl: l, boxes }) => { used[l] = boxes.filter(isPipUsed).length; });
       }
 
       const fcBox = findFreeUseBox();
-      const fcVal = lvl !== null && lvl < 6 ? false : fcBox ? isPipUsed(fcBox) : null;
+      const fcVal = (lvl !== null && lvl < 6) ? false : (fcBox ? isPipUsed(fcBox) : null);
+      const arBox = findArcaneRecoveryBox();
+      const arVal = arBox ? isPipUsed(arBox) : null;
       const thrallsEligible = lvl !== null ? lvl >= 6 : null;
 
-      const stateKey = JSON.stringify({ lvl, int: intMod, used, fc: fcVal, thralls: thrallsEligible });
+      const stateKey = JSON.stringify({ lvl, int: intMod, used, fc: fcVal, arUsed: arVal, thralls: thrallsEligible });
       if (!force && stateKey === lastSent) return;
       lastSent = stateKey;
 
-      if (used !== null || lvl !== null || intMod !== null || fcVal !== null) {
+      if (used !== null || lvl !== null || intMod !== null || fcVal !== null || arVal !== null) {
         GM_setValue('ddb_to_calc', {
           ts: Date.now(),
           lvl,
           int: intMod,
           used,
           fc: fcVal,
+          arUsed: arVal,
           thralls: thrallsEligible
         });
       }
@@ -290,10 +334,7 @@
       if (!msg || !msg.ts || msg.ts <= lastHandledTs) return;
       lastHandledTs = msg.ts;
       suppressRead = true;
-      setTimeout(() => {
-        suppressRead = false;
-        lastSent = '';
-      }, 1200);
+      setTimeout(() => { suppressRead = false; lastSent = ''; }, 1200);
       applyToDDB(msg);
     }, 400);
 
@@ -304,11 +345,8 @@
       timer = setTimeout(() => readDDB(false), 250);
     });
     obs.observe(document.body, { childList: true, subtree: true, attributes: true });
-
     setTimeout(() => readDDB(true), 1500);
-    setInterval(() => {
-      if (!suppressRead) readDDB(false);
-    }, 3000);
+    setInterval(() => { if (!suppressRead) readDDB(false); }, 3000);
   }
 
   // --- 2. SWARM CALCULATOR SIDE ---
@@ -322,9 +360,7 @@
       if (msg.ts) lastInTs = msg.ts;
       applyingFromDDB = true;
       window.dispatchEvent(new CustomEvent('swarm-sync-in', { detail: msg }));
-      setTimeout(() => {
-        applyingFromDDB = false;
-      }, 150);
+      setTimeout(() => { applyingFromDDB = false; }, 150);
     };
 
     const cached = GM_getValue('ddb_to_calc', null);
