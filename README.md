@@ -1,56 +1,50 @@
 # Swarm Combat Calculator
 
-A fast, single-file D&D 2024 (5.5e) web app for running large undead armies as a Necromancer Wizard or managing big monster hordes as a DM—complete with live D&D Beyond spell slot syncing and one-click Roll20 combat logs.
+A fast, single-file D&D 2024 (5.5e) tactical combat calculator designed for **Necromancer Wizards** managing large undead swarms (`Animate Dead` / **Undead Thralls**) as well as **Dungeon Masters** running multi-creature monster groups.
 
-🔗 **Live Calculator:** [https://raipyr.github.io/swarm-calc/](https://raipyr.github.io/swarm-calc/)
+**Live App:** [https://raipyr.github.io/swarm-calc/](https://raipyr.github.io/swarm-calc/)
 
 ---
 
 ## Core Features
 
-### 1. Necromancer & DM Modes
+### 1. Dual Operating Modes
+* **Necromancer Mode:** Tracks Wizard level (5–20), Intelligence modifier, Spell Save DC, **Undead Thralls** bonuses (`+INT` Necrotic damage per hit, `+INT + half Wizard level` max HP per undead, `+2` extra undead raised/reasserted per cast), 1st–9th level spell slots, and the **Free 3rd-Level Cast** (`1/LR`).
+* **DM Groups Mode:** Quick-add presets for common 2024 monsters (Goblin Minion/Warrior, Kobold Warrior, Skeleton, Zombie, Bandit, Guard, Wolf, Stirge, Gnoll Warrior, Twig/Needle Blight) or build custom monster groups with editable HP, AC, attack bonus, damage dice/type, DEX save, and up to 3 damage resistances or immunity per target.
 
-* **Necromancer Mode:** Tracks your Wizard Level, INT modifier, spell slots, **Arcane Recovery**, and **Undead Thralls** bonuses automatically. Spend slots to spawn new Skeleton or Zombie squads (`+Create`) or refresh your 24-hour control over existing ones (`+Re.`), and heal your undead with **Undead Vitality** whenever you cast a Necromancy spell.
-* **Concentration Tracker (`Conc: Off` / `Conc: On`):** Built right into the top bar so you can enter incoming damage, automatically roll your CON save (with optional **War Caster** advantage), and see immediately if your spell stays up.
-* **DM Groups Mode:** Build and run custom monster groups with editable stats, full damage type names (`Piercing`, `Slashing`, `Bludgeoning`, etc.), Bloodied alerts, and up to **3 damage resistances** (or **Immunity**) per target. Need a horde fast? One-click **2024 Quick-Fill** buttons drop in ready-to-run swarming mobs (*Goblin Minion*, *Goblin Warrior*, *Kobold Warrior*, *Skeleton*, *Zombie*, *Bandit*, *Guard*, *Wolf*, *Stirge*, *Gnoll Warrior*, *Twig Blight*, and *Needle Blight*) along with their key stat block traits.
+### 2. Attack & Damage Resolution Engines
+* **Custom Swarm — `1/Squad`:** Rolls one collective `d20 + Atk` and combined squad damage pool across targets.
+* **Custom Swarm — `1/Target`:** Rolls a separate `d20 + Atk` per target using each target's assigned unit share.
+* **Custom Swarm — `All` (Individual Rolls):** Every unit rolls its own `d20 + Atk` and weapon damage dice independently.
+* **2024 DMG Mob Rules:** Automatically calculates expected hits from Attack Bonus vs. Target AC using average damage or rolled dice.
+* **Hit, Graze, Crit & Modifiers:** Supports Critical Hits (`2×` weapon dice), Graze (`50%` damage on near-misses), Target Splitting (custom unit distribution across up to 8 targets), Half Cover (`+2 AC`), 3/4 Cover (`+5 AC`), *Shield* (`+5 AC`), and physical/Necrotic resistances.
+* **Keyboard Shortcuts:** Hold **Shift** when rolling for **Advantage**, or **Ctrl** for **Disadvantage**.
 
-### 2. Flexible Attack Rolling
+### 3. Grid Footprints, Squad HP & AoE Saves
+* **Dynamic Grid Packing:** Toggle between **3 / sq**, **2 / sq**, or **1 / sq** packing to visualize bounding-box footprints (`5×5 ft.` squares) and occupied square counts.
+* **Individual Unit HP & Undead Vitality:** Expand any squad's unit drawer to inspect wounded/bloodied units or focus damage and healing onto a specific unit. Includes one-click **Undead Vitality** healing (`Spell Level + Wizard Level` HP) and **Zombie Undead Fortitude** (`CON +3` vs. `DC 5 + damage`).
+* **AoE Exposure & Concentration:** Calculates collective or individual DEX saves across exposed squares (with optional Half or 3/4 Cover) and includes an inline **Concentration Save** tracker with War Caster support.
 
-* **1/Squad (Fastest):** One Bonus Action controls all units across your active squads. Roll one attack for the whole squad against a target's AC to resolve **Critical Hits**, **Hits** (`AC +3+`), **Grazes** (`-3` to `+2` for half damage), or **Misses**—or leave AC blank to see Hit and Graze damage side by side. Against very high ACs where no non-crit roll can reach `AC +3`, Graze turns off and any roll meeting AC scores a full regular Hit so damage matches `All` mode identically.
-* **1/Target:** Rolls a separate attack for each target a squad is shooting or swinging at, using only the damage from the units assigned to that target under the same Hit, Graze, and high-AC regular Hit rules.
-* **All (Individual Rolls):** Every unit rolls its own `d20` attack and weapon damage, sorting hits highest-to-lowest so you can see every roll at a glance or adjust total hits with quick `−` / `+` buttons.
-* **2024 DMG Mob Rules:** Automatically calculates how many creatures hit based on Target AC using the 2024 *Dungeon Master's Guide* mob rules, with a toggle to use static average damage or roll hit dice.
-
-### 3. Splitting Targets & Defense Modifiers
-
-* **Dividing Attacks:** Split a squad's attacks across multiple targets (at least 1 unit per target) and adjust how many units focus on each target. Damage splits proportionally before AC, graze, or resistances are applied.
-* **Cover, *Shield* & Resistances:** Toggle **Half Cover (`+2 AC`)**, **3/4 Cover (`+5 AC`)**, and ***Shield* (`+5 AC`)** to raise a target's effective AC, and switch on damage resistances or immunities per target to automatically halve or zero out incoming damage.
-
-### 4. Grid Footprints, Single-Target Healing & AoE Saves
-
-* **Visual Grid Footprints (`3 / sq` | `2 / sq` | `1 / sq`):** Shows how many 5-ft. squares your squad occupies on the battlemap and lets you pack 1 to 3 creatures per square.
-* **Smart Single-Target Healing:** Healing automatically goes to the wounded unit with the lowest current HP—or whichever specific unit you tap inside the **`Units ▾`** drawer—and stops at that unit's max HP so extra healing never spills over onto other creatures.
-* **Incoming AoE Saves:** Enter how many squares are caught in a spell or breath weapon (or tap **All**). In `1/Squad` or `1/Target` mode, it rolls one collective DEX save for the group; in `All` mode, every exposed unit rolls its own individual save.
-* **Zombie Undead Fortitude:** Whenever Zombies drop to 0 HP, the card prompts you to roll their CON saves (`DC 5 + damage`, skipped on Crits or Radiant damage) and automatically puts survivors back on their feet at 1 HP.
-
-### 5. Squad Management, Presets & Roll20 Export
-
-* **Split, Merge & Drag:** Split one squad into two, merge compatible squads together, or drag a card's `⋮⋮` handle onto another squad to combine them.
-* **Saved Presets (`💾 Presets`):** Save up to **50** favorite undead formations or DM monster encounters in your browser so you can load them in one tap next session.
-* **One-Tap Roll20 Logs & Undo:** Copy clean, formatted Roll20 templates for any single squad or your entire army at once, browse your last 50 rolls in the log history, and undo up to 10 steps if you misclick.
-* **Keyboard Shortcuts & Themes:** Hold **Shift** for Advantage or **Ctrl** for Disadvantage when rolling, switch between **Dark** and **Light** mode, and lock your layout to **1–4 columns**.
+### 4. Rests, Roll20 Export & Quality of Life
+* **Short Rest & Arcane Recovery:** Tracks Arcane Recovery points (`ceil(Wizard Level / 2)`) to recover spent 1st–5th level spell slots.
+* **Long Rest & 24h Reassert Planner:** Automatically calculates the minimum spell slots required to reassert control over active undead for the next 24 hours and carries over queued reassert capacity across Long Rests.
+* **Roll20 Chat Templates:** One-click copy buttons export formatted `&{template:default}` cards for individual squads, full-round totals, AoE saves, and Concentration checks, backed by a 50-entry log history.
+* **Presets, Undo & Themes:** Save up to 50 custom formations/encounters locally, undo up to 10 steps, drag-and-drop cards to merge or split squads, lock 1–4 columns, and switch between **Dark** and **Light** themes.
 
 ---
 
-## D&D Beyond Two-Way Sync (`ddb-swarm-sync.user.js`)
+## Two-Way D&D Beyond Sync (`ddb-swarm-sync.user.js`)
 
-If you play on D&D Beyond, the optional Tampermonkey script (`ddb-swarm-sync.user.js`) keeps your spell slots, **Undead Thralls** toggle, **INT** modifier, **Wizard Level**, and **Free 3rd-level cast** synced automatically between your character sheet and the calculator.
+The included Tampermonkey userscript synchronizes your D&D Beyond character sheet with the Swarm Combat Calculator in real time.
 
-### Quick Setup
+### Installation
+1. Install the **Tampermonkey** extension in your desktop or mobile browser (Chrome, Edge, Firefox, or Kiwi Browser on Android/Fire OS).
+2. Open the Tampermonkey Dashboard and create a new script (or update your existing **D&D Beyond Swarm Sync** script).
+3. Paste the contents of [`ddb-swarm-sync.user.js`](ddb-swarm-sync.user.js) and save (`Ctrl+S`).
+4. Open your D&D Beyond character sheet in one tab and [https://raipyr.github.io/swarm-calc/](https://raipyr.github.io/swarm-calc/) in another. The header badge will switch from `⚪ D&D Beyond: Waiting` to `🟢 D&D Beyond Synced` (click the badge anytime to pause or resume sync).
 
-1. Install the **Tampermonkey** extension in your browser (Chrome, Edge, Firefox, or Kiwi on Android).
-2. Open [`ddb-swarm-sync.user.js`](./ddb-swarm-sync.user.js) in this repository and click **Raw** to install it.
-3. Keep both your **D&D Beyond character sheet** and **[Swarm Combat Calculator](https://raipyr.github.io/swarm-calc/)** open in the same browser.
-4. Once linked, the badge at the top turns **`🟢 D&D Beyond Synced`** (tap it anytime to pause or resume syncing).
-
-> **Mobile / Tablet Tip:** Keep D&D Beyond open to your **Spells** tab (or **Features & Traits** when using your Free 3rd-level cast) so your browser keeps the page active while syncing.
+### How Sync Behaves Across D&D Beyond Tabs
+* **Wizard Level & Intelligence Modifier:** Automatically reads your current Wizard level and Intelligence modifier from the character sheet header/ability summary.
+* **Spell Slots (1st–9th) & Undead Thralls Free 3rd Cast:** Syncs bidirectionally whenever the **Spells** tab is active on D&D Beyond. If you spend or recover slots in the calculator while viewing another D&D Beyond tab, D&D Beyond will apply those slot updates as soon as you switch to the **Spells** tab.
+* **Short Rest & Arcane Recovery (`Features & Traits`):** Clicking **Short Rest** in the calculator automatically switches your D&D Beyond sheet to the **Features & Traits** tab (if not already open) and checks the **Arcane Recovery: Special** pip. Toggling the pip on **Features & Traits** also syncs back to the calculator.
+* **Two-Step Long Rest Confirmation:** Clicking **Take Long Rest** -> **Confirm** in D&D Beyond's rest drawer waits until the confirmation step is clicked before resetting your calculator's spell slots, Free 3rd cast, and Arcane Recovery—preventing accidental resets from a single misclick. Clicking **Long Rest** in the calculator likewise triggers and confirms the Long Rest on D&D Beyond.
